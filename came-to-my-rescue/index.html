@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Came To My Rescue — для групи</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: коротка записка групі перед репетицією — нічого зайвого
+   IDEA: ламінований сетліст біля пульта: пісня, тональність, кнопки
+   PICTURE: велика червона картка «оригінал» з хвилею запису
+   COLOUR and TYPE: білий, чорний, сигнальний червоний; вночі #0e0e0e; Archivo широкий 800 + Archivo
+   LAYOUT: одна колонка, товста лінія зверху, великі кнопки під палець */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f1f1ef);--mut:light-dark(#5f5f5c,#a3a3a0);
+--card:light-dark(#f4f4f2,#181817);--red:light-dark(#e4002b,#ff4d63);--redbg:#e4002b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;border-top:10px solid var(--red)}
+.wrap{max-width:620px;margin:0 auto;padding:clamp(28px,6vw,56px) max(5vw,18px) 48px}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(36px,9vw,52px);line-height:1.05;margin:0;text-wrap:balance}
+.by{font-size:18px;font-weight:600;margin:10px 0 0}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.keys li{border:2px solid var(--ink);border-radius:10px;padding:6px 12px;font-weight:700;white-space:nowrap}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.play{display:block;margin:26px 0 0;background:var(--redbg);color:#fff;border-radius:20px;padding:22px}
+.play .t{font-stretch:112%;font-weight:800;font-size:clamp(26px,6vw,32px);line-height:1.1}
+.play svg{display:block;width:100%;height:64px;margin:16px 0}
+.go{display:flex;align-items:center;gap:12px;font-weight:700}
+.go i{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.go i::before{content:"";border-left:14px solid var(--redbg);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+h2{font-stretch:112%;font-weight:800;font-size:26px;margin:40px 0 14px;padding-top:18px;border-top:3px solid var(--ink)}
+.list{display:grid;gap:12px}
+.tut{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--card);border-radius:16px;padding:18px 20px;min-height:76px;border:2px solid transparent}
+.tut b{font-stretch:112%;font-weight:800;font-size:22px;line-height:1.15}
+.tut span{display:block;font-size:15px;color:var(--mut);margin-top:3px}
+.tut .arr{flex:none;font-size:24px;color:var(--red);font-weight:700}
+@media (hover:hover){.tut:hover{border-color:var(--ink)}.play:hover{filter:brightness(1.06)}}
+@media(prefers-reduced-motion:no-preference){.play svg rect{animation:pulse 2.4s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{from{transform:scaleY(.75)}to{transform:scaleY(1)}}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Came To My Rescue</h1>
+<p class="by">Hillsong UNITED</p>
+<ul class="keys"><li>C</li><li>82 BPM</li><li>4/4</li></ul>
+
+<a class="play" href="https://www.youtube.com/watch?v=Cdi9hR6WS8M" target="_blank" rel="noopener">
+<div class="t">Оригінал</div>
+<svg id="wave" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="go"><i></i>Слухати на YouTube</div>
+</a>
+
+<h2>Туторіали</h2>
+<div class="list">
+<a class="tut" href="https://www.youtube.com/watch?v=eidk_PIGs-E" target="_blank" rel="noopener"><div><b>Електрогітара</b></div><div class="arr" aria-hidden="true">↗</div></a>
+<a class="tut" href="https://www.youtube.com/watch?v=AtD35El_81E" target="_blank" rel="noopener"><div><b>Бас</b></div><div class="arr" aria-hidden="true">↗</div></a>
+<a class="tut" href="https://www.youtube.com/watch?v=LBGCOi9endU" target="_blank" rel="noopener"><div><b>Барабани</b></div><div class="arr" aria-hidden="true">↗</div></a>
+</div>
+</main>
+<script>
+{
+const w = document.getElementById('wave'); let bars = ''
+for (let i = 0; i < 60; i++) {
+  const p = i / 59, s = 0.35 + 0.55 * Math.max(0, Math.sin(p * Math.PI * 1.15 - 0.2)) + 0.25 * Math.abs(Math.sin(i * 1.7))
+  const h = Math.max(6, Math.min(62, s * 54))
+  bars += `<rect x="${i * 5 + 0.5}" y="${(64 - h) / 2}" width="3" height="${h}" rx="1.5" fill="#fff" opacity="${i % 3 === 0 ? 1 : 0.6}" style="animation-delay:${(i % 7) * 0.18}s"/>`
+}
+w.innerHTML = bars
+}
+</script>
+</body>
+</html>
